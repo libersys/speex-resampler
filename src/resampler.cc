@@ -2,6 +2,7 @@
 #include <iostream>
 #include "../deps/speex/speex_resampler.h"
 #include "resampler.hh"
+#include "echo.hh"
 
 void finalizeResampler(Napi::Env env, SpeexResamplerState *state) {
   speex_resampler_destroy(state);
@@ -137,6 +138,7 @@ void ResamplerWorker::OnOK() {
 Napi::Object InitAll(Napi::Env env, Napi::Object exports) {
   exports.Set(Napi::String::New(env, "createResampler"), Napi::Function::New(env, createResampler));
   exports.Set(Napi::String::New(env, "resampleChunk"), Napi::Function::New(env, resampleChunk));
+  InitEcho(env, exports);
   return exports;
 }
 

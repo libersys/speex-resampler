@@ -32,3 +32,26 @@ const res = await resampler.processChunk(pcmData);
 You can look at the `src/test.js` for more information.
 
 Test music by https://www.bensound.com
+
+## Echo canceller (4.1)
+
+SpeexDSP's acoustic echo canceller (MDF) followed by its residual echo suppressor, for 16-bit
+little-endian mono PCM. It is synchronous: one frame in, one frame out. A 20 ms frame at 24 kHz
+with a 400 ms filter takes about 0.25 ms.
+
+```js
+const { SpeexEchoCanceller } = require("@libersys/speex-resampler");
+
+const aec = new SpeexEchoCanceller({
+  frameSize: 480,      // samples per frame (20 ms at 24 kHz)
+  filterLength: 9600,  // samples the filter spans: the echo's delay plus its tail (400 ms)
+  sampleRate: 24000,
+  // suppressDb: -40, suppressActiveDb: -15  (speex's defaults)
+});
+
+// rec: the frame recorded (with the echo); play: the frame played at the same time (silence if none).
+const clean = aec.process(rec, play);
+```
+
+Only the echo suppressor of SpeexDSP's preprocessor is used: denoise, AGC and dereverb are off.
+`src/testEcho.ts` measures it on a synthetic echo path: removed echo, double talk and cost.

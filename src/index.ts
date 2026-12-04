@@ -168,3 +168,5 @@ export class SpeexResamplerTransform extends Transform {
 // Backward compatibility: expose TransformStream on class constructor
 SpeexResampler.TransformStream = SpeexResamplerTransform;
 export default SpeexResampler;
+
+export { SpeexEchoCanceller, type SpeexEchoCancellerOptions } from "./echo";

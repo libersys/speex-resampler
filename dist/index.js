@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.SpeexResamplerTransform = exports.SpeexResampler = void 0;
+exports.SpeexEchoCanceller = exports.SpeexResamplerTransform = exports.SpeexResampler = void 0;
 const stream_1 = require("stream");
 // Import the native module built with node-gyp
 // Using require ensures it loads even before ESM exports
@@ -114,3 +114,5 @@ exports.SpeexResamplerTransform = SpeexResamplerTransform;
 // Backward compatibility: expose TransformStream on class constructor
 SpeexResampler.TransformStream = SpeexResamplerTransform;
 exports.default = SpeexResampler;
+var echo_1 = require("./echo");
+Object.defineProperty(exports, "SpeexEchoCanceller", { enumerable: true, get: function () { return echo_1.SpeexEchoCanceller; } });

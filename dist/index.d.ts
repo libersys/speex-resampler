@@ -56,3 +56,4 @@ export declare class SpeexResamplerTransform extends Transform {
     _transform(chunk: Buffer, _encoding: BufferEncoding, callback: TransformCallback): Promise<void>;
 }
 export default SpeexResampler;
+export { SpeexEchoCanceller, type SpeexEchoCancellerOptions } from "./echo";
